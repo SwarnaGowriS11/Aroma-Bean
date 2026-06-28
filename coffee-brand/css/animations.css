@@ -1,0 +1,258 @@
+/* ================================================= */
+/*             PREMIUM VISIBLE COFFEE BEANS          */
+/* ================================================= */
+
+.coffee-bean{
+
+    position: fixed;
+
+    width: 30px;
+    height: 42px;
+
+    background: #090909;
+
+    border-radius:
+        60% 40% 60% 40% /
+        60% 40% 60% 40%;
+
+    opacity: 0.65;
+
+    z-index: 2;
+
+    animation: floatBean 12s infinite ease-in-out;
+
+    box-shadow:
+        inset -4px -4px 8px rgba(0,0,0,0.9),
+        inset 3px 3px 5px rgba(255,255,255,0.08),
+        0 0 12px rgba(0,0,0,0.5);
+}
+
+/* CENTER SPLIT */
+
+.coffee-bean::before{
+
+    content: '';
+
+    position: absolute;
+
+    top: 4px;
+    left: 50%;
+
+    width: 4px;
+    height: 32px;
+
+    background: #3a2a20;
+
+    border-radius: 50px;
+
+    transform:
+        translateX(-50%)
+        rotate(12deg);
+
+    opacity: 0.95;
+
+    box-shadow:
+        0 0 4px rgba(255,255,255,0.08);
+}
+
+/* POSITIONS */
+
+.bean1{
+    top: 12%;
+    left: 6%;
+    animation-delay: 0s;
+}
+
+.bean2{
+    top: 65%;
+    left: 88%;
+    animation-delay: 2s;
+}
+
+.bean3{
+    top: 42%;
+    left: 14%;
+    animation-delay: 4s;
+}
+
+.bean4{
+    top: 18%;
+    left: 78%;
+    animation-delay: 6s;
+}
+
+.bean5{
+    top: 75%;
+    left: 35%;
+    animation-delay: 3s;
+}
+
+.bean6{
+    top: 8%;
+    left: 50%;
+    animation-delay: 5s;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes floatBean{
+
+    0%{
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(0deg);
+    }
+
+    25%{
+        transform:
+            translateY(-25px)
+            translateX(12px)
+            rotate(-10deg);
+    }
+
+    50%{
+        transform:
+            translateY(-55px)
+            translateX(-8px)
+            rotate(-5deg);
+    }
+
+    75%{
+        transform:
+            translateY(-18px)
+            translateX(-12px)
+            rotate(5deg);
+    }
+
+    100%{
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(0deg);
+    }
+
+}
+
+/* ================================================= */
+/*                    COFFEE CUP                     */
+/* ================================================= */
+
+.coffee-cup{
+
+    position: relative;
+
+    width: 120px;
+    height: 120px;
+
+    margin-bottom: 40px;
+}
+
+/* ================================================= */
+/*                  CINEMATIC STEAM                  */
+/* ================================================= */
+
+.steam{
+
+    position: absolute;
+
+    bottom: -20px;
+
+    width: 24px;
+    height: 180px;
+
+    border-radius: 50px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,255,255,0.35) 0%,
+            rgba(255,255,255,0.18) 40%,
+            rgba(255,255,255,0) 80%
+        );
+
+    filter: blur(12px);
+
+    animation: steamAnimation 5s infinite ease-in-out;
+}
+
+/* INDIVIDUAL STEAM */
+
+.steam1{
+    left: 15px;
+}
+
+.steam2{
+    left: 50px;
+    animation-delay: 1s;
+}
+
+.steam3{
+    left: 85px;
+    animation-delay: 2s;
+}
+
+/* STEAM ANIMATION */
+
+@keyframes steamAnimation{
+
+    0%{
+        transform:
+            translateY(10px)
+            scale(0.8);
+
+        opacity: 0;
+    }
+
+    20%{
+        opacity: 0.7;
+    }
+
+    50%{
+        transform:
+            translateY(-80px)
+            scale(1.2);
+
+        opacity: 0.5;
+    }
+
+    100%{
+        transform:
+            translateY(-170px)
+            scale(1.8);
+
+        opacity: 0;
+    }
+
+}
+/* ================================================= */
+/*              SCROLL REVEAL ANIMATION              */
+/* ================================================= */
+
+/* ================================================= */
+/*              CINEMATIC SCROLL REVEAL              */
+/* ================================================= */
+
+.reveal{
+
+    opacity: 0;
+
+    transform:
+        translateY(120px)
+        scale(0.95);
+
+    transition:
+        all 1.4s ease;
+}
+
+/* ACTIVE STATE */
+
+.reveal.active{
+
+    opacity: 1;
+
+    transform:
+        translateY(0)
+        scale(1);
+}
+

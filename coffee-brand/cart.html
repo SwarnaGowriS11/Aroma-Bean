@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aroma Bean Cart</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="header glass-navbar">
+
+    <div class="logo">
+        Aroma Bean
+    </div>
+
+    <nav class="navbar">
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+            <li><a href="menu.html">Menu</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="featured">
+
+    <div class="section-title">
+
+        <h2>Your Cart</h2>
+
+        <p>
+            Review your selected coffees.
+        </p>
+
+    </div>
+
+    <div id="cartItems" class="coffee-container">
+
+    </div>
+
+    <div class="section-title">
+
+        <h2 id="totalPrice">
+            Total: ₹0
+        </h2>
+<button class="btn" onclick="openCheckout()">
+    Place Order
+</button>
+    </div>
+
+</section>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartItems = document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach((item,index)=>{
+
+    total += Number(item.price);
+
+    cartItems.innerHTML += `
+
+    <div class="coffee-card">
+
+        <h3>${item.name}</h3>
+
+        <p>₹${item.price}</p>
+
+        <button
+        class="order-btn"
+        onclick="removeItem(${index})">
+
+        Remove
+
+        </button>
+
+    </div>
+
+    `;
+
+});
+
+document.getElementById("totalPrice").innerText =
+"Total: ₹" + total;
+
+function removeItem(index){
+
+    cart.splice(index,1);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    location.reload();
+}
+
+function openCheckout(){
+
+    document.getElementById(
+    "checkoutPopup").style.display = "flex";
+}
+
+function closeCheckout(){
+
+    document.getElementById(
+    "checkoutPopup").style.display = "none";
+}
+
+function confirmOrder(){
+
+    const name =
+    document.getElementById(
+    "customerName").value;
+
+    const phone =
+    document.getElementById(
+    "customerPhone").value;
+
+    const address =
+    document.getElementById(
+    "customerAddress").value;
+
+    if(
+        name === "" ||
+        phone === "" ||
+        address === ""
+    ){
+
+        showToast("Please fill all details.");
+
+        return;
+    }
+
+    closeCheckout();
+
+    showSuccess(name);
+}
+
+function showSuccess(name){
+
+    document.getElementById(
+    "successMessage").innerHTML =
+
+    "Thank you <b>" +
+    name +
+    "</b><br><br>" +
+
+    "Your order has been confirmed.<br><br>" +
+
+    "Estimated Delivery: 25-30 Minutes 🚚";
+
+    document.getElementById(
+    "successPopup").style.display = "flex";
+}
+
+function closeSuccess(){
+
+    document.getElementById(
+    "successPopup").style.display = "none";
+
+    localStorage.removeItem("cart");
+
+    location.reload();
+}
+
+function showToast(message){
+
+    const toast =
+    document.createElement("div");
+
+    toast.className = "toast";
+
+    toast.innerText = message;
+
+    document.body.appendChild(toast);
+
+    setTimeout(()=>{
+
+        toast.classList.add("show");
+
+    },100);
+
+    setTimeout(()=>{
+
+        toast.remove();
+
+    },3000);
+}
+
+</script>
+<!-- CHECKOUT POPUP -->
+
+<div id="checkoutPopup" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close-btn"
+        onclick="closeCheckout()">
+            &times;
+        </span>
+
+        <h2>Complete Your Order</h2>
+
+        <input
+        type="text"
+        id="customerName"
+        placeholder="Your Name"
+        class="contact-input">
+
+        <br><br>
+
+        <input
+        type="text"
+        id="customerPhone"
+        placeholder="Phone Number"
+        class="contact-input">
+
+        <br><br>
+
+        <textarea
+        id="customerAddress"
+        placeholder="Delivery Address"
+        class="contact-input contact-textarea"></textarea>
+
+        <br><br>
+
+        <button
+        class="btn"
+        onclick="confirmOrder()">
+
+            Confirm Order
+
+        </button>
+
+    </div>
+
+</div>
+<div id="successPopup" class="popup">
+
+    <div class="popup-content">
+
+        <h2>☕ Order Confirmed</h2>
+
+        <p id="successMessage"></p>
+
+        <button
+        class="btn"
+        onclick="closeSuccess()">
+
+            Awesome!
+
+        </button>
+
+    </div>
+
+</div>
+</body>
+
+</html>

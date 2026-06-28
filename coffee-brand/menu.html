@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aroma Bean Menu</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="header glass-navbar">
+
+    <div class="logo">
+        Aroma Bean
+    </div>
+
+    <nav class="navbar">
+
+        <ul class="nav-links">
+
+            <li><a href="index.html">Home</a></li>
+
+            <li><a href="about.html">About</a></li>
+
+            <li><a href="menu.html">Menu</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+
+            <li><a href="cart.html">🛒 Cart</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="featured">
+
+    <div class="section-title">
+
+        <h2>Our Coffee Menu</h2>
+
+        <p>
+            Discover handcrafted coffee made with passion and premium beans.
+        </p>
+
+    </div>
+
+    <div class="coffee-container">
+
+        <div class="coffee-card">
+            <h3>Classic Espresso</h3>
+            <p>Rich and bold espresso shot.</p>
+            <span>₹120</span>
+
+<button
+class="order-btn"
+onclick="openOrder('Classic Espresso','120')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Cappuccino</h3>
+            <p>Perfect balance of espresso and foam.</p>
+            <span>₹150</span>
+
+<button
+class="order-btn"
+onclick="openOrder('Creamy Cappuccino','150')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Caramel Latte</h3>
+            <p>Smooth milk blended with espresso.</p>
+            <span>₹180</span>
+
+<button
+class="order-btn"
+onclick="openOrder('Caramel Latte','180')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Americano</h3>
+            <p>Espresso diluted with hot water.</p>
+            <span>₹169</span>
+            <button
+class="order-btn"
+onclick="openOrder('Americano','169')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Flat White</h3>
+            <p>Velvety milk and rich coffee.</p>
+            <span>₹229</span>
+            <button
+class="order-btn"
+onclick="openOrder('Flat White','229')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Caramel Latte</h3>
+            <p>Sweet caramel and creamy latte.</p>
+            <span>₹249</span>
+            <button
+class="order-btn"
+onclick="openOrder('Caramel Latte','249')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Vanilla Latte</h3>
+            <p>Classic latte with vanilla flavor.</p>
+            <span>₹249</span>
+            <button
+class="order-btn"
+onclick="openOrder('Vanilla Latte','249')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Hazelnut Latte</h3>
+            <p>Nutty aroma and rich taste.</p>
+            <span>₹259</span>
+            <button
+class="order-btn"
+onclick="openOrder('Hazelnut Latte','259')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Macha</h3>
+            <p>Chocolate and coffee combined.</p>
+            <span>₹269</span>
+            <button
+class="order-btn"
+onclick="openOrder('Macha','269')">
+Order Now
+</button>
+        </div>
+
+        <div class="coffee-card">
+            <h3>Signature Aroma Bean Special</h3>
+            <p>Our premium handcrafted coffee.</p>
+            <span>₹299</span>
+            <button
+class="order-btn"
+onclick="openOrder('Signature Aroma Bean Special','299')">
+Order Now
+</button>
+        </div>
+
+    </div>
+
+</section>
+<!-- ORDER POPUP -->
+
+<div id="orderPopup" class="popup">
+
+    <div class="popup-content">
+
+        <span class="close-btn" onclick="closeOrder()">
+            &times;
+        </span>
+
+        <h2 id="coffeeName">Coffee Name</h2>
+
+        <p>
+            Price: ₹<span id="coffeePrice">0</span>
+        </p>
+
+        <button class="btn" onclick="addToCart()">
+    Add To Cart
+</button>
+
+    </div>
+
+</div>
+<script src="js/main.js"></script>
+
+</body>
+
+</html>
